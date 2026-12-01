@@ -13,77 +13,71 @@ export default async function PaginaContato() {
   );
 
   return (
-    <>
-      <div className="border-b border-zinc-100">
-        <div className="mx-auto max-w-[1226px] px-4 py-10">
-          <h1 className="text-[26px] font-medium text-zinc-900">
-            Fale com a ZH Informática
-          </h1>
-          <p className="mt-2 text-[14px] text-zinc-500">
-            Estamos no Centro de Faxinal dos Guedes. Passe na loja ou chame no
-            WhatsApp.
-          </p>
-        </div>
-      </div>
+    <div className="palco">
+      <div className="mx-auto max-w-6xl px-4 pb-16 pt-16">
+        <h1 className="titulo-serif text-[38px] leading-tight text-white sm:text-[48px]">
+          Fale com a ZH Informática
+        </h1>
+        <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/50">
+          Estamos no Centro de Faxinal dos Guedes. Passe na loja ou chame no
+          WhatsApp.
+        </p>
 
-      <div className="faixa-cinza">
-        <div className="mx-auto max-w-[1226px] px-4 py-8">
-          <div className="grid gap-px bg-zinc-100 lg:grid-cols-[380px_1fr]">
-            <div className="grid gap-px bg-zinc-100">
-              <Bloco icone={MapPin} titulo="Endereço">
-                {config.endereco}
+        <div className="mt-10 grid gap-3 lg:grid-cols-[360px_1fr]">
+          <div className="grid gap-3">
+            <Bloco icone={MapPin} titulo="Endereço">
+              {config.endereco}
+            </Bloco>
+
+            <Bloco icone={MessageCircle} titulo="WhatsApp">
+              <a
+                href={zap}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zh-laranja-400 transition hover:underline"
+              >
+                Clique para conversar agora
+              </a>
+            </Bloco>
+
+            {config.horario && (
+              <Bloco icone={Clock} titulo="Horário">
+                {config.horario}
               </Bloco>
+            )}
 
-              <Bloco icone={MessageCircle} titulo="WhatsApp">
+            {config.instagram && (
+              <Bloco icone={AtSign} titulo="Instagram">
                 <a
-                  href={zap}
+                  href={config.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-zh-laranja-500 transition hover:underline"
+                  className="text-zh-laranja-400 transition hover:underline"
                 >
-                  Clique para conversar agora
+                  zhinformatica
                 </a>
               </Bloco>
+            )}
 
-              {config.horario && (
-                <Bloco icone={Clock} titulo="Horário">
-                  {config.horario}
-                </Bloco>
-              )}
-
-              {config.instagram && (
-                <Bloco icone={AtSign} titulo="Instagram">
-                  <a
-                    href={config.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-zh-laranja-500 transition hover:underline"
-                  >
-                    zhinformatica
-                  </a>
-                </Bloco>
-              )}
-
-              {config.email && (
-                <Bloco icone={Mail} titulo="E-mail">
-                  {config.email}
-                </Bloco>
-              )}
-            </div>
-
-            <iframe
-              title="Mapa da ZH Informática"
-              src={`https://www.google.com/maps?q=${encodeURIComponent(
-                config.endereco
-              )}&output=embed`}
-              className="h-full min-h-[440px] w-full border-0 bg-white"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            {config.email && (
+              <Bloco icone={Mail} titulo="E-mail">
+                {config.email}
+              </Bloco>
+            )}
           </div>
+
+          <iframe
+            title="Mapa da ZH Informática"
+            src={`https://www.google.com/maps?q=${encodeURIComponent(
+              config.endereco
+            )}&output=embed`}
+            className="vidro h-full min-h-[440px] w-full rounded-2xl opacity-90"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -97,13 +91,13 @@ function Bloco({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex gap-4 bg-white px-7 py-7">
-      <Icone className="mt-0.5 size-5 shrink-0 text-zinc-300" />
+    <div className="vidro flex gap-4 rounded-2xl px-6 py-6">
+      <Icone className="mt-0.5 size-[18px] shrink-0 text-white/30" />
       <div>
-        <p className="text-[12px] font-medium uppercase tracking-wide text-zinc-400">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/35">
           {titulo}
         </p>
-        <div className="mt-1.5 text-[14px] leading-relaxed text-zinc-700">
+        <div className="mt-2 text-[14px] leading-relaxed text-white/80">
           {children}
         </div>
       </div>

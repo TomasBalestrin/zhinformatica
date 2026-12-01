@@ -32,6 +32,7 @@
   --color-zap-escuro: #1da851;
 
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -39,58 +40,60 @@ html {
 }
 
 body {
-  /* Catálogo: fundo branco, o produto é que dá cor à página. */
-  background: #ffffff;
-  color: #1a1a1a;
+  /* Azul-noite derivado do #0b1044 da logo, com um brilho suave ao fundo. */
+  background: #070b22;
+  color: #e8eaf4;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Faixa cinza que separa os blocos de catálogo, como nas lojas da Xiaomi. */
-.faixa-cinza {
-  background: #f5f5f5;
+/* Brilho atmosférico atrás do conteúdo, como um palco iluminado. */
+.palco {
+  position: relative;
+  isolation: isolate;
 }
 
-/* Card de produto: sem borda em repouso, a sombra aparece no hover. */
+.palco::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 70vh;
+  z-index: -1;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgb(63 87 239 / 0.28), transparent 70%),
+    radial-gradient(40% 40% at 80% 20%, rgb(242 92 21 / 0.1), transparent 70%);
+  pointer-events: none;
+}
+
+/* Vidro: a textura que se repete na navegação e nos cards. */
+.vidro {
+  background: rgb(255 255 255 / 0.045);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(16px);
+}
+
 .card-produto {
-  background: #fff;
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  background: rgb(255 255 255 / 0.04);
+  border: 1px solid rgb(255 255 255 / 0.07);
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
 }
 
 .card-produto:hover {
-  box-shadow: 0 2px 20px rgb(0 0 0 / 0.12);
-  transform: translateY(-2px);
+  background: rgb(255 255 255 / 0.07);
+  border-color: rgb(255 255 255 / 0.2);
+  transform: translateY(-4px);
+}
+
+.titulo-serif {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card-produto,
   .card-produto:hover {
     transform: none;
-    transition: box-shadow 0.25s ease;
   }
-}
-
-/* Esconde a barra de rolagem em carrosséis horizontais */
-.sem-barra::-webkit-scrollbar {
-  display: none;
-}
-.sem-barra {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-@keyframes zh-sobe {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.anima-sobe {
-  animation: zh-sobe 0.5s ease-out both;
 }
 
 /* Moldura do carrossel: acompanha a proporção da imagem enviada, para que
