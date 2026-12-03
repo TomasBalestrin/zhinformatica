@@ -20,11 +20,11 @@ export function Rodape({
     <footer className="mt-10 border-t border-white/[0.07]">
       {/* chamada final */}
       <div className="mx-auto max-w-6xl px-4 py-16">
-        <div className="vidro flex flex-col items-center gap-5 rounded-3xl px-6 py-14 text-center">
-          <h2 className="titulo-serif text-[28px] text-white sm:text-[34px]">
-            Não achou o que procurava?
+        <div className="vidro flex flex-col items-center gap-6 px-6 py-16 text-center">
+          <h2 className="titulo text-[24px] text-white sm:text-[34px]">
+            Não achou <span className="grifo">o que procurava?</span>
           </h2>
-          <p className="max-w-lg text-[15px] leading-relaxed text-white/55">
+          <p className="max-w-lg text-[14.5px] font-light leading-relaxed text-white/55">
             O estoque da loja é maior do que o site mostra. Chame no WhatsApp e
             pergunte — respondemos no horário comercial.
           </p>
@@ -32,7 +32,7 @@ export function Rodape({
             href={zap}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-zh-laranja-500 px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-zh-laranja-400"
+            className="btn btn-cheio mt-2"
           >
             Falar com a loja
           </a>
@@ -41,13 +41,13 @@ export function Rodape({
 
       <div className="mx-auto grid max-w-6xl gap-10 px-4 pb-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/40">Categorias</h3>
+          <h3 className="olho text-white/35">Categorias</h3>
           <ul className="mt-4 space-y-2.5">
             {categorias.slice(0, 6).map((c) => (
               <li key={c.id}>
                 <Link
                   href={`/produtos?categoria=${c.slug}`}
-                  className="text-[13.5px] text-white/60 transition hover:text-zh-laranja-400"
+                  className="text-[13px] font-light text-white/55 transition hover:text-zh-laranja-400"
                 >
                   {c.nome}
                 </Link>
@@ -57,7 +57,7 @@ export function Rodape({
         </div>
 
         <div>
-          <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/40">A loja</h3>
+          <h3 className="olho text-white/35">A loja</h3>
           <ul className="mt-4 space-y-2.5">
             {[
               { href: "/produtos", rotulo: "Todos os produtos" },
@@ -68,7 +68,7 @@ export function Rodape({
               <li key={l.href}>
                 <Link
                   href={l.href}
-                  className="text-[13.5px] text-white/60 transition hover:text-zh-laranja-400"
+                  className="text-[13px] font-light text-white/55 transition hover:text-zh-laranja-400"
                 >
                   {l.rotulo}
                 </Link>
@@ -78,7 +78,7 @@ export function Rodape({
         </div>
 
         <div>
-          <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/40">Atendimento</h3>
+          <h3 className="olho text-white/35">Atendimento</h3>
           <ul className="mt-4 space-y-3">
             <li className="flex gap-2.5">
               <Phone className="mt-0.5 size-4 shrink-0 text-white/25" />
@@ -86,7 +86,7 @@ export function Rodape({
                 href={zap}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[13.5px] text-white/60 transition hover:text-zh-laranja-400"
+                className="text-[13px] font-light text-white/55 transition hover:text-zh-laranja-400"
               >
                 {telefoneBonito}
               </a>
@@ -94,7 +94,7 @@ export function Rodape({
             {config.horario && (
               <li className="flex gap-2.5">
                 <Clock className="mt-0.5 size-4 shrink-0 text-white/25" />
-                <span className="text-[13.5px] leading-relaxed text-white/60">
+                <span className="text-[13px] font-light leading-relaxed text-white/55">
                   {config.horario}
                 </span>
               </li>
@@ -106,7 +106,7 @@ export function Rodape({
                   href={config.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[13.5px] text-white/60 transition hover:text-zh-laranja-400"
+                  className="text-[13px] font-light text-white/55 transition hover:text-zh-laranja-400"
                 >
                   zhinformatica
                 </a>
@@ -116,10 +116,10 @@ export function Rodape({
         </div>
 
         <div>
-          <h3 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/40">Endereço</h3>
+          <h3 className="olho text-white/35">Endereço</h3>
           <p className="mt-4 flex gap-2.5">
             <MapPin className="mt-0.5 size-4 shrink-0 text-white/25" />
-            <span className="text-[13.5px] leading-relaxed text-white/60">
+            <span className="text-[13px] font-light leading-relaxed text-white/55">
               {config.endereco}
             </span>
           </p>

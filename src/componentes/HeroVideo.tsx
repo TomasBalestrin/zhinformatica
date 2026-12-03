@@ -191,25 +191,26 @@ export function HeroVideo({
               : undefined
           }
         >
-          <h1 className="titulo-serif text-[40px] leading-[1.08] text-white sm:text-[68px]">
+          <h1 className="titulo text-[32px] text-white sm:text-[54px]">
             {titulo}
             <br />
-            <span className="text-white/70">{destaque}</span>
+            <span className="grifo">{destaque}</span>
           </h1>
 
-          <p className="mx-auto mt-7 max-w-xl text-[15px] leading-relaxed text-white/85 sm:text-[17px]">
+          <p className="mx-auto mt-8 max-w-lg text-[14px] font-light leading-relaxed text-white/80 sm:text-[16px]">
             {descricao}
           </p>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-3">{acoes}</div>
+          <div className="mt-12 flex flex-wrap justify-center gap-4">{acoes}</div>
         </div>
 
         {scrubbing && (
           <div
-            className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 text-white/40"
+            className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-white/45"
             style={{ opacity: 1 - Math.min(1, progresso / 0.18) }}
           >
-            <ChevronDown className="size-5 animate-bounce" />
+            <span className="olho">Role para ver</span>
+            <ChevronDown className="size-4 animate-bounce" />
           </div>
         )}
       </div>
@@ -239,9 +240,7 @@ export function BotaoHero({
   primario?: boolean;
   children: React.ReactNode;
 }) {
-  const classe = primario
-    ? "rounded-full bg-zh-laranja-500 px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-zh-laranja-400"
-    : "vidro rounded-full px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-white/10";
+  const classe = primario ? "btn btn-cheio" : "btn btn-vazio";
 
   if (externo) {
     return (

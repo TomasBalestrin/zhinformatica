@@ -21,7 +21,7 @@ export function CardProduto({
       href={zap}
       target="_blank"
       rel="noopener noreferrer"
-      className="card-produto group flex flex-col rounded-2xl p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-zh-laranja-400"
+      className="card-produto group flex flex-col p-6 focus:outline-none focus-visible:ring-1 focus-visible:ring-zh-laranja-400"
     >
       <div className="relative mx-auto aspect-square w-full max-w-[200px]">
         {produto.imagem_url ? (
@@ -39,27 +39,27 @@ export function CardProduto({
         )}
 
         {produto.destaque && (
-          <span className="absolute left-0 top-0 rounded-full bg-zh-laranja-500/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+          <span className="olho absolute left-0 top-0 bg-zh-laranja-500 px-2.5 py-1 text-[9px] text-white">
             Destaque
           </span>
         )}
       </div>
 
-      <h3 className="mt-5 text-[15px] leading-snug text-white/90">
+      <h3 className="mt-6 text-[14px] font-light leading-relaxed text-white/85">
         {produto.nome}
       </h3>
 
       {produto.descricao && (
-        <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-white/45">
+        <p className="mt-2 line-clamp-2 text-[12.5px] font-light leading-relaxed text-white/40">
           {produto.descricao}
         </p>
       )}
 
       <p
-        className={`mt-auto pt-4 ${
+        className={`mt-auto pt-5 ${
           produto.preco
-            ? "text-[18px] font-semibold text-zh-laranja-400"
-            : "text-[13px] text-white/45"
+            ? "text-[17px] font-normal text-zh-laranja-400"
+            : "olho text-white/40"
         }`}
       >
         {formatarPreco(produto.preco)}

@@ -15,10 +15,11 @@ export default async function PaginaContato() {
   return (
     <div className="palco">
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-16">
-        <h1 className="titulo-serif text-[38px] leading-tight text-white sm:text-[48px]">
-          Fale com a ZH Informática
+        <p className="olho text-zh-laranja-400">Contato</p>
+        <h1 className="titulo mt-6 text-[30px] text-white sm:text-[46px]">
+          Fale com a <span className="grifo">ZH Informática.</span>
         </h1>
-        <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-white/50">
+        <p className="mt-6 max-w-lg text-[14.5px] font-light leading-relaxed text-white/50">
           Estamos no Centro de Faxinal dos Guedes. Passe na loja ou chame no
           WhatsApp.
         </p>
@@ -71,7 +72,7 @@ export default async function PaginaContato() {
             src={`https://www.google.com/maps?q=${encodeURIComponent(
               config.endereco
             )}&output=embed`}
-            className="vidro h-full min-h-[440px] w-full rounded-2xl opacity-90"
+            className="vidro h-full min-h-[460px] w-full opacity-90"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
@@ -91,13 +92,13 @@ function Bloco({
   children: React.ReactNode;
 }) {
   return (
-    <div className="vidro flex gap-4 rounded-2xl px-6 py-6">
+    <div className="vidro flex gap-5 px-7 py-7">
       <Icone className="mt-0.5 size-[18px] shrink-0 text-white/30" />
       <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-white/35">
+        <p className="olho text-white/35">
           {titulo}
         </p>
-        <div className="mt-2 text-[14px] leading-relaxed text-white/80">
+        <div className="mt-3 text-[14px] font-light leading-relaxed text-white/80">
           {children}
         </div>
       </div>

@@ -40,13 +40,110 @@ html {
 }
 
 body {
-  /* Azul-noite derivado do #0b1044 da logo, com um brilho suave ao fundo. */
-  background: #070b22;
-  color: #e8eaf4;
+  /* Azul-noite da logo, quase preto, para a imagem mandar na página. */
+  background: #0a0f1f;
+  color: #eceef5;
+  font-weight: 300;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Brilho atmosférico atrás do conteúdo, como um palco iluminado. */
+/* ---------- Tipografia ----------
+   Títulos em caixa alta com peso fino e entrelinha curta; uma palavra em
+   itálico serifado quebra a régua e dá o tom editorial. */
+.titulo {
+  font-weight: 250;
+  text-transform: uppercase;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+}
+
+.grifo {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.grifo {
+  color: var(--color-zh-laranja-400);
+}
+
+/* Rótulo pequeno em maiúsculas espaçadas, acima dos títulos. */
+.olho {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Na navegação o tracking é menor: com 6 itens, o espaçamento cheio
+   empurra o botão para fora da tela. */
+.olho-nav {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Traços finos ao redor do rótulo centralizado. */
+.olho-centro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.olho-centro::before,
+.olho-centro::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+/* ---------- Botões: retos, de borda fina ---------- */
+.btn {
+  display: inline-block;
+  padding: 1.1rem 2.2rem;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.btn-cheio {
+  background: var(--color-zh-laranja-500);
+  border-color: var(--color-zh-laranja-500);
+  color: #fff;
+}
+
+.btn-cheio:hover {
+  background: var(--color-zh-laranja-400);
+  border-color: var(--color-zh-laranja-400);
+}
+
+.btn-vazio {
+  color: rgb(236 238 245 / 0.75);
+}
+
+/* Botão compacto do cabeçalho. */
+.btn-pequeno {
+  padding: 0.8rem 1.4rem;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+}
+
+.btn-vazio:hover {
+  background: rgb(236 238 245 / 0.08);
+  color: #fff;
+}
+
+/* ---------- Superfícies ---------- */
 .palco {
   position: relative;
   isolation: isolate;
@@ -56,44 +153,31 @@ body {
   content: "";
   position: absolute;
   inset: -20% -10% auto;
-  height: 70vh;
+  height: 60vh;
   z-index: -1;
-  background:
-    radial-gradient(60% 50% at 50% 0%, rgb(63 87 239 / 0.28), transparent 70%),
-    radial-gradient(40% 40% at 80% 20%, rgb(242 92 21 / 0.1), transparent 70%);
+  background: radial-gradient(
+    55% 50% at 50% 0%,
+    rgb(63 87 239 / 0.16),
+    transparent 70%
+  );
   pointer-events: none;
 }
 
-/* Vidro: a textura que se repete na navegação e nos cards. */
 .vidro {
-  background: rgb(255 255 255 / 0.045);
-  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.035);
+  border: 1px solid rgb(255 255 255 / 0.08);
   backdrop-filter: blur(16px);
 }
 
 .card-produto {
-  background: rgb(255 255 255 / 0.04);
+  background: rgb(255 255 255 / 0.03);
   border: 1px solid rgb(255 255 255 / 0.07);
-  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+  transition: border-color 0.4s ease, background 0.4s ease;
 }
 
 .card-produto:hover {
-  background: rgb(255 255 255 / 0.07);
-  border-color: rgb(255 255 255 / 0.2);
-  transform: translateY(-4px);
-}
-
-.titulo-serif {
-  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.015em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-produto,
-  .card-produto:hover {
-    transform: none;
-  }
+  background: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.22);
 }
 
 /* Moldura do carrossel: acompanha a proporção da imagem enviada, para que

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { Archivo, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const fonte = Plus_Jakarta_Sans({
+/** Archivo em pesos finos: a voz dos títulos em caixa alta. */
+const fonte = Archivo({
   subsets: ["latin"],
+  weight: ["200", "300", "400", "500"],
   variable: "--font-sans",
   display: "swap",
 });

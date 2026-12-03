@@ -68,13 +68,15 @@ export default async function PaginaAssistencia() {
     <>
       <section className="palco">
         <div className="mx-auto max-w-6xl px-4 pb-14 pt-20 text-center">
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-zh-laranja-400">
+          <p className="olho olho-centro text-zh-laranja-400">
             Assistência técnica
           </p>
-          <h1 className="titulo-serif mx-auto mt-5 max-w-3xl text-[40px] leading-[1.1] text-white sm:text-[58px]">
-            Conserto rápido, honesto e com garantia.
+          <h1 className="titulo mx-auto mt-7 max-w-3xl text-[32px] text-white sm:text-[52px]">
+            Conserto rápido, honesto
+            <br />
+            <span className="grifo">e com garantia.</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-white/55 sm:text-[16px]">
+          <p className="mx-auto mt-8 max-w-xl text-[14.5px] font-light leading-relaxed text-white/60 sm:text-[16px]">
             Celulares, notebooks, computadores, impressoras e consoles. O
             diagnóstico é gratuito e o orçamento sai antes do conserto — você só
             aprova se concordar com o valor.
@@ -83,7 +85,7 @@ export default async function PaginaAssistencia() {
             href={zap}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-10 inline-block rounded-full bg-zh-laranja-500 px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-zh-laranja-400"
+            className="btn btn-cheio mt-12"
           >
             Pedir orçamento
           </a>
@@ -91,17 +93,18 @@ export default async function PaginaAssistencia() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-10">
-        <h2 className="titulo-serif mb-6 text-[26px] text-white sm:text-[32px]">
-          O que fazemos
+        <p className="olho olho-centro text-zh-laranja-400">Serviços</p>
+        <h2 className="titulo mb-10 mt-6 text-[26px] text-white sm:text-[38px]">
+          O que <span className="grifo">fazemos.</span>
         </h2>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {SERVICOS.map((s) => (
-            <div key={s.titulo} className="card-produto rounded-2xl px-6 py-8">
+            <div key={s.titulo} className="card-produto px-7 py-9">
               <s.icone className="size-6 text-zh-laranja-400" />
-              <h3 className="mt-5 text-[14.5px] font-semibold text-white/90">
+              <h3 className="olho mt-6 text-white/85">
                 {s.titulo}
               </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-white/45">
+              <p className="mt-3 text-[13px] font-light leading-relaxed text-white/45">
                 {s.texto}
               </p>
             </div>
@@ -110,11 +113,11 @@ export default async function PaginaAssistencia() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-16">
-        <div className="vidro rounded-3xl px-8 py-14 text-center">
-          <h2 className="titulo-serif text-[28px] text-white sm:text-[34px]">
-            Não achou o serviço que precisa?
+        <div className="vidro px-8 py-16 text-center">
+          <h2 className="titulo text-[24px] text-white sm:text-[34px]">
+            Não achou o serviço <span className="grifo">que precisa?</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/55">
+          <p className="mx-auto mt-5 max-w-lg text-[14.5px] font-light leading-relaxed text-white/55">
             Descreva o problema no WhatsApp. Um técnico responde no horário
             comercial.
           </p>
@@ -122,7 +125,7 @@ export default async function PaginaAssistencia() {
             href={zap}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-block rounded-full bg-zh-laranja-500 px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-zh-laranja-400"
+            className="btn btn-cheio mt-10"
           >
             Falar com um técnico
           </a>

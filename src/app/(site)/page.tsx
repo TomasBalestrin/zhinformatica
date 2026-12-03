@@ -56,7 +56,7 @@ export default async function Home() {
     <>
       <HeroVideo
         titulo="Tecnologia que você vê de perto."
-        destaque="Atendimento que você conhece."
+        destaque="atendimento que você conhece."
         descricao="iPhones, notebooks, PS5, Starlink e periféricos em Faxinal dos Guedes. Loja física, assistência própria e conversa direta no WhatsApp — sem carrinho, sem espera."
         acoes={
           <>
@@ -91,19 +91,19 @@ export default async function Home() {
             { icone: Truck, titulo: "Entrega na região", texto: "Faxinal e cidades vizinhas" },
             { icone: MapPin, titulo: "Loja física", texto: "Centro da cidade" },
           ].map((d) => (
-            <div key={d.titulo} className="vidro rounded-2xl px-5 py-6">
+            <div key={d.titulo} className="vidro px-6 py-8">
               <d.icone className="size-5 text-zh-laranja-400" />
-              <p className="mt-4 text-[14px] font-semibold text-white/90">
+              <p className="olho mt-5 text-white/85">
                 {d.titulo}
               </p>
-              <p className="mt-1 text-[12.5px] text-white/45">{d.texto}</p>
+              <p className="mt-2.5 text-[13px] font-light text-white/45">{d.texto}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* categorias */}
-      <Secao titulo="O que você procura">
+      <Secao olho="Catálogo" titulo="O que você" grifo="procura.">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {categorias.map((c) => {
             const Icone = ICONES[c.slug] ?? Monitor;
@@ -111,10 +111,10 @@ export default async function Home() {
               <Link
                 key={c.id}
                 href={`/produtos?categoria=${c.slug}`}
-                className="card-produto group flex flex-col items-center gap-4 rounded-2xl px-4 py-8 text-center"
+                className="card-produto group flex flex-col items-center gap-5 px-4 py-10 text-center"
               >
                 <Icone className="size-7 text-white/30 transition group-hover:text-zh-laranja-400" />
-                <span className="text-[13.5px] leading-tight text-white/75">
+                <span className="olho leading-relaxed text-white/70">
                   {c.nome}
                 </span>
               </Link>
@@ -125,7 +125,9 @@ export default async function Home() {
 
       {/* vitrine */}
       <Secao
-        titulo={destaques.length > 0 ? "Em destaque" : "Novidades"}
+        olho={destaques.length > 0 ? "Seleção da loja" : "Recém-chegados"}
+        titulo={destaques.length > 0 ? "Em" : "Novidades da"}
+        grifo={destaques.length > 0 ? "destaque." : "semana."}
         verTudo="/produtos"
       >
         {vitrine.length > 0 ? (
@@ -135,7 +137,7 @@ export default async function Home() {
             ))}
           </div>
         ) : (
-          <div className="vidro rounded-2xl px-6 py-20 text-center">
+          <div className="vidro px-6 py-24 text-center">
             <p className="text-[15px] text-white/50">
               Nenhum produto cadastrado ainda. Acesse a{" "}
               <Link href="/admin" className="text-zh-laranja-400 underline">
@@ -149,16 +151,16 @@ export default async function Home() {
 
       {/* assistência */}
       <section className="mx-auto max-w-6xl px-4 py-10">
-        <div className="vidro overflow-hidden rounded-3xl">
+        <div className="vidro overflow-hidden">
           <div className="grid lg:grid-cols-2">
             <div className="flex flex-col justify-center px-8 py-14 sm:px-12">
-              <p className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-zh-laranja-400">
-                Assistência técnica
-              </p>
-              <h2 className="titulo-serif mt-5 text-[30px] leading-tight text-white sm:text-[40px]">
-                Quebrou? A gente conserta.
+              <p className="olho text-zh-laranja-400">Assistência técnica</p>
+              <h2 className="titulo mt-6 text-[28px] text-white sm:text-[40px]">
+                Quebrou?
+                <br />
+                <span className="grifo">a gente conserta.</span>
               </h2>
-              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-white/55">
+              <p className="mt-6 max-w-md text-[14.5px] font-light leading-relaxed text-white/55">
                 Troca de tela, bateria, formatação, upgrade de SSD e memória,
                 recuperação de dados e manutenção de impressoras. O orçamento
                 sai antes do conserto.
@@ -171,13 +173,13 @@ export default async function Home() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-zh-laranja-500 px-6 py-3 text-[13.5px] font-semibold text-white transition hover:bg-zh-laranja-400"
+                  className="btn btn-cheio"
                 >
                   Pedir orçamento
                 </a>
                 <Link
                   href="/assistencia"
-                  className="rounded-full border border-white/15 px-6 py-3 text-[13.5px] font-semibold text-white transition hover:bg-white/5"
+                  className="btn btn-vazio"
                 >
                   Ver serviços
                 </Link>
@@ -198,7 +200,7 @@ export default async function Home() {
                   } ${i < 2 ? "border-b border-white/[0.07]" : ""}`}
                 >
                   <s.icone className="size-6 text-white/25" />
-                  <p className="text-[13.5px] leading-snug text-white/70">
+                  <p className="olho leading-relaxed text-white/60">
                     {s.texto}
                   </p>
                 </div>
@@ -209,13 +211,11 @@ export default async function Home() {
       </section>
 
       {/* localização */}
-      <Secao titulo="Onde estamos">
-        <div className="vidro grid overflow-hidden rounded-3xl lg:grid-cols-[360px_1fr]">
+      <Secao olho="Visite a loja" titulo="Onde" grifo="estamos.">
+        <div className="vidro grid overflow-hidden lg:grid-cols-[360px_1fr]">
           <div className="px-8 py-10">
-            <h3 className="titulo-serif text-[24px] text-white">
-              ZH Informática
-            </h3>
-            <p className="mt-4 text-[14px] leading-relaxed text-white/55">
+            <h3 className="titulo text-[22px] text-white">ZH Informática</h3>
+            <p className="mt-5 text-[14px] font-light leading-relaxed text-white/55">
               {config.endereco}
             </p>
             {config.horario && (
@@ -230,7 +230,7 @@ export default async function Home() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-block rounded-full bg-zh-laranja-500 px-6 py-3 text-[13.5px] font-semibold text-white transition hover:bg-zh-laranja-400"
+              className="btn btn-cheio mt-9"
             >
               Chamar no WhatsApp
             </a>
@@ -252,26 +252,33 @@ export default async function Home() {
 }
 
 function Secao({
+  olho,
   titulo,
+  grifo,
   verTudo,
   children,
 }: {
+  olho: string;
   titulo: string;
+  grifo?: string;
   verTudo?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10">
-      <div className="mb-6 flex items-end justify-between gap-4">
-        <h2 className="titulo-serif text-[26px] text-white sm:text-[32px]">
+    <section className="mx-auto max-w-6xl px-4 py-16">
+      <p className="olho olho-centro text-zh-laranja-400">{olho}</p>
+
+      <div className="mb-10 mt-6 flex items-end justify-between gap-6">
+        <h2 className="titulo text-[26px] text-white sm:text-[38px]">
           {titulo}
+          {grifo && <span className="grifo"> {grifo}</span>}
         </h2>
         {verTudo && (
           <Link
             href={verTudo}
-            className="flex shrink-0 items-center gap-1.5 text-[13px] text-white/50 transition hover:text-zh-laranja-400"
+            className="olho flex shrink-0 items-center gap-2 pb-1 text-white/45 transition hover:text-zh-laranja-400"
           >
-            Ver tudo <ArrowRight className="size-3.5" />
+            Ver tudo <ArrowRight className="size-3" />
           </Link>
         )}
       </div>

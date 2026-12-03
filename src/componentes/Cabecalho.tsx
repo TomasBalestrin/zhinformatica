@@ -24,26 +24,26 @@ export function Cabecalho({
   );
 
   return (
-    <header className="sticky top-0 z-50 px-4 pt-4">
+    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#0a0f1f]/80 backdrop-blur-xl">
       {/* cápsula flutuante de vidro */}
-      <div className="vidro mx-auto flex h-16 max-w-6xl items-center gap-6 rounded-full pl-5 pr-2.5">
+      <div className="mx-auto flex h-[74px] max-w-6xl items-center gap-5 px-4">
         <Link href="/" aria-label="ZH Informática — início" className="shrink-0">
           <Logo src={logo} claro tamanho={38} />
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-7 lg:flex">
-          {categorias.slice(0, 5).map((c) => (
+        <nav className="hidden flex-1 items-center justify-center gap-6 lg:flex">
+          {categorias.slice(0, 4).map((c) => (
             <Link
               key={c.id}
               href={`/produtos?categoria=${c.slug}`}
-              className="whitespace-nowrap text-[13.5px] text-white/65 transition hover:text-white"
+              className="olho-nav whitespace-nowrap text-white/55 transition hover:text-white"
             >
               {c.nome}
             </Link>
           ))}
           <Link
             href="/assistencia"
-            className="whitespace-nowrap text-[13.5px] text-white/65 transition hover:text-white"
+            className="olho-nav whitespace-nowrap text-white/55 transition hover:text-white"
           >
             Assistência
           </Link>
@@ -54,7 +54,7 @@ export function Cabecalho({
             onClick={() => setBuscaAberta((v) => !v)}
             aria-label="Buscar produtos"
             aria-expanded={buscaAberta}
-            className="hidden size-9 place-items-center rounded-full text-white/65 transition hover:bg-white/10 hover:text-white lg:grid"
+            className="hidden size-9 place-items-center text-white/55 transition hover:text-white lg:grid"
           >
             <Search className="size-[17px]" />
           </button>
@@ -63,14 +63,14 @@ export function Cabecalho({
             href={zap}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden whitespace-nowrap rounded-full bg-zh-laranja-500 px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-zh-laranja-400 sm:block"
+            className="btn btn-vazio btn-pequeno hidden sm:block"
           >
-            Falar no WhatsApp
+            WhatsApp
           </a>
 
           <button
             onClick={() => setAberto((v) => !v)}
-            className="grid size-10 place-items-center rounded-full text-white/80 transition hover:bg-white/10 lg:hidden"
+            className="grid size-10 place-items-center text-white/80 transition hover:text-white lg:hidden"
             aria-label="Abrir menu"
             aria-expanded={aberto}
           >
@@ -83,7 +83,7 @@ export function Cabecalho({
       {buscaAberta && (
         <form
           action="/produtos"
-          className="vidro mx-auto mt-2 flex max-w-6xl items-center gap-3 rounded-full px-6 py-3.5"
+          className="mx-auto flex max-w-6xl items-center gap-3 border-t border-white/[0.07] px-4 py-4"
         >
           <Search className="size-[18px] shrink-0 text-white/40" />
           <input
@@ -94,7 +94,7 @@ export function Cabecalho({
           />
           <button
             type="submit"
-            className="shrink-0 rounded-full bg-white/10 px-4 py-1.5 text-[12.5px] font-semibold text-white transition hover:bg-white/20"
+            className="olho shrink-0 border border-white/20 px-4 py-2 text-white/70 transition hover:text-white"
           >
             Buscar
           </button>
@@ -103,10 +103,10 @@ export function Cabecalho({
 
       {/* menu no celular */}
       {aberto && (
-        <div className="vidro mx-auto mt-2 max-w-6xl rounded-3xl p-5 lg:hidden">
+        <div className="mx-auto max-w-6xl border-t border-white/[0.07] px-4 py-5 lg:hidden">
           <form
             action="/produtos"
-            className="mb-4 flex items-center gap-2.5 rounded-full border border-white/10 bg-white/5 px-4 py-2.5"
+            className="mb-5 flex items-center gap-2.5 border border-white/10 px-4 py-3"
           >
             <Search className="size-4 text-white/40" />
             <input
@@ -122,7 +122,7 @@ export function Cabecalho({
                 key={c.id}
                 href={`/produtos?categoria=${c.slug}`}
                 onClick={() => setAberto(false)}
-                className="border-b border-white/[0.07] py-3 text-[15px] text-white/75"
+                className="olho border-b border-white/[0.07] py-4 text-white/70"
               >
                 {c.nome}
               </Link>
@@ -130,14 +130,14 @@ export function Cabecalho({
             <Link
               href="/assistencia"
               onClick={() => setAberto(false)}
-              className="border-b border-white/[0.07] py-3 text-[15px] text-white/75"
+              className="olho border-b border-white/[0.07] py-4 text-white/70"
             >
               Assistência técnica
             </Link>
             <Link
               href="/contato"
               onClick={() => setAberto(false)}
-              className="py-3 text-[15px] text-white/75"
+              className="olho py-4 text-white/70"
             >
               Contato
             </Link>
@@ -147,7 +147,7 @@ export function Cabecalho({
             href={zap}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 block rounded-full bg-zh-laranja-500 px-4 py-3 text-center text-sm font-semibold text-white"
+            className="btn btn-cheio mt-5 block w-full text-center"
           >
             Falar no WhatsApp
           </a>
