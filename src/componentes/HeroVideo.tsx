@@ -29,6 +29,8 @@ export function HeroVideo({
   const secaoRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [pronto, setPronto] = useState(false);
+  /** 0 no topo, 1 no fim da seção — comanda o vídeo e a entrada do texto. */
+  const [progresso, setProgresso] = useState(0);
 
   /**
    * Telas pequenas e "reduzir movimento" tocam o vídeo em laço: prender a
@@ -100,8 +102,9 @@ export function HeroVideo({
       if (!secao || !video) return;
       const percorrido = -secao.getBoundingClientRect().top;
       const total = secao.offsetHeight - window.innerHeight;
-      const progresso = Math.min(1, Math.max(0, percorrido / Math.max(1, total)));
-      alvo = progresso * (video.duration || 0);
+      const p = Math.min(1, Math.max(0, percorrido / Math.max(1, total)));
+      alvo = p * (video.duration || 0);
+      setProgresso(p);
     }
 
     // Persegue o alvo em vez de saltar: o movimento fica contínuo.
@@ -132,6 +135,14 @@ export function HeroVideo({
     };
   }, [scrubbing, pronto]);
 
+  /**
+   * O texto só começa a aparecer depois de um quinto da seção: até lá o
+   * visitante vê apenas o vídeo. Fica inteiro a partir da metade.
+   */
+  const entrada = scrubbing
+    ? Math.min(1, Math.max(0, (progresso - 0.2) / 0.3))
+    : 1;
+
   return (
     <section
       ref={secaoRef}
@@ -155,12 +166,31 @@ export function HeroVideo({
           }`}
         />
 
-        {/* Escurece o vídeo para o texto ficar legível. A camada plana garante
-            contraste mesmo nos trechos claros; o gradiente funde com a página. */}
-        <div className="absolute inset-0 bg-[#070b22]/72" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#070b22]/80 via-[#070b22]/35 to-[#070b22]" />
+        {/*
+          O vídeo começa limpo. O escurecimento e o texto entram conforme a
+          rolagem avança, para a primeira impressão ser só a imagem.
+        */}
+        <div
+          className="absolute inset-0 bg-[#070b22]"
+          style={{ opacity: scrubbing ? 0.12 + entrada * 0.6 : 0.72 }}
+        />
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#070b22]/70 via-transparent to-[#070b22]"
+          style={{ opacity: scrubbing ? 0.25 + entrada * 0.75 : 1 }}
+        />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
+        <div
+          className="relative z-10 mx-auto max-w-5xl px-4 text-center"
+          style={
+            scrubbing
+              ? {
+                  opacity: entrada,
+                  transform: `translateY(${(1 - entrada) * 28}px)`,
+                  pointerEvents: entrada < 0.4 ? "none" : "auto",
+                }
+              : undefined
+          }
+        >
           <h1 className="titulo-serif text-[40px] leading-[1.08] text-white sm:text-[68px]">
             {titulo}
             <br />
@@ -175,7 +205,10 @@ export function HeroVideo({
         </div>
 
         {scrubbing && (
-          <div className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 text-white/35">
+          <div
+            className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 text-white/40"
+            style={{ opacity: 1 - Math.min(1, progresso / 0.18) }}
+          >
             <ChevronDown className="size-5 animate-bounce" />
           </div>
         )}
