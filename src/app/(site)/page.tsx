@@ -14,6 +14,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { Carrossel } from "@/componentes/Carrossel";
+import { BotaoHero, HeroVideo } from "@/componentes/HeroVideo";
 import { CardProduto } from "@/componentes/CardProduto";
 import {
   buscarBanners,
@@ -53,45 +54,33 @@ export default async function Home() {
 
   return (
     <>
-      <section className="palco">
-        <div className="mx-auto max-w-6xl px-4 pb-16 pt-20 text-center sm:pt-28">
-          <h1 className="titulo-serif mx-auto max-w-4xl text-[42px] leading-[1.08] text-white sm:text-[68px]">
-            Tecnologia que você vê de perto.
-            <br />
-            <span className="text-white/55">Atendimento que você conhece.</span>
-          </h1>
-
-          <p className="mx-auto mt-7 max-w-xl text-[15px] leading-relaxed text-white/55 sm:text-[17px]">
-            iPhones, notebooks, PS5, Starlink e periféricos em Faxinal dos
-            Guedes. Loja física, assistência própria e conversa direta no
-            WhatsApp — sem carrinho, sem espera.
-          </p>
-
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/produtos"
-              className="rounded-full bg-zh-laranja-500 px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-zh-laranja-400"
-            >
+      <HeroVideo
+        titulo="Tecnologia que você vê de perto."
+        destaque="Atendimento que você conhece."
+        descricao="iPhones, notebooks, PS5, Starlink e periféricos em Faxinal dos Guedes. Loja física, assistência própria e conversa direta no WhatsApp — sem carrinho, sem espera."
+        acoes={
+          <>
+            <BotaoHero href="/produtos" primario>
               Ver produtos
-            </Link>
-            <a
+            </BotaoHero>
+            <BotaoHero
               href={linkWhatsApp(
                 config.whatsapp,
                 "Olá! Vim pelo site da ZH Informática."
               )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="vidro rounded-full px-7 py-3.5 text-[14px] font-semibold text-white transition hover:bg-white/10"
+              externo
             >
               Falar no WhatsApp
-            </a>
-          </div>
-        </div>
+            </BotaoHero>
+          </>
+        }
+      />
 
-        {banners.length > 0 && (
+      {banners.length > 0 && (
+        <div className="pt-10">
           <Carrossel banners={banners} proporcoes={proporcoesBanner} />
-        )}
-      </section>
+        </div>
+      )}
 
       {/* garantias */}
       <section className="mx-auto max-w-6xl px-4 py-14">

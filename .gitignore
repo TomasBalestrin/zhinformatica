@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# vídeo original (a versão publicada fica em public/hero-laptop.mp4)
+laptop video.mp4
