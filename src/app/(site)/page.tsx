@@ -14,7 +14,6 @@ import {
   Wrench,
 } from "lucide-react";
 import { Carrossel } from "@/componentes/Carrossel";
-import { HeroVideo } from "@/componentes/HeroVideo";
 import { CardProduto } from "@/componentes/CardProduto";
 import {
   buscarBanners,
@@ -54,10 +53,45 @@ export default async function Home() {
 
   return (
     <>
-      <HeroVideo />
+      <section className="palco">
+        <div className="mx-auto max-w-6xl px-4 pb-20 pt-24 text-center sm:pt-32">
+          <p className="olho olho-centro text-zh-laranja-400">
+            Faxinal dos Guedes · SC
+          </p>
+
+          <h1 className="titulo mx-auto mt-8 max-w-4xl text-[32px] text-white sm:text-[56px]">
+            Tecnologia que você vê de perto,
+            <br />
+            <span className="grifo">atendimento que você conhece.</span>
+          </h1>
+
+          <p className="mx-auto mt-8 max-w-lg text-[14px] font-light leading-relaxed text-white/60 sm:text-[16px]">
+            iPhones, notebooks, PS5, Starlink e periféricos. Loja física,
+            assistência própria e conversa direta no WhatsApp — sem carrinho,
+            sem espera.
+          </p>
+
+          <div className="mt-12 flex flex-wrap justify-center gap-4">
+            <Link href="/produtos" className="btn btn-cheio">
+              Ver produtos
+            </Link>
+            <a
+              href={linkWhatsApp(
+                config.whatsapp,
+                "Olá! Vim pelo site da ZH Informática."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-vazio"
+            >
+              Falar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
 
       {banners.length > 0 && (
-        <div className="pt-10">
+        <div className="pb-4">
           <Carrossel banners={banners} proporcoes={proporcoesBanner} />
         </div>
       )}

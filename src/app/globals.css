@@ -147,12 +147,14 @@ body {
 .palco {
   position: relative;
   isolation: isolate;
+  /* O brilho sangra para os lados; sem isto ele alarga a página. */
+  overflow-x: clip;
 }
 
 .palco::before {
   content: "";
   position: absolute;
-  inset: -20% -10% auto;
+  inset: -20% 0 auto;
   height: 60vh;
   z-index: -1;
   background: radial-gradient(
