@@ -1,42 +1,25 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronDown } from "lucide-react";
 
 /**
- * Hero com vídeo controlado pelo scroll.
+ * Hero de vídeo puro, controlado pelo scroll.
  *
- * Em vez de tocar sozinho, o vídeo avança e volta conforme a rolagem: a
- * posição dentro da seção vira o `currentTime`. O arquivo é baixado inteiro
- * como blob antes de começar — este vídeo tem só um keyframe, então buscar
- * pela rede a cada quadro ficaria travado.
+ * Não há texto sobre o vídeo: a rolagem dentro da seção vira o `currentTime`,
+ * então descer avança e subir volta. O arquivo é baixado inteiro como blob
+ * antes de começar — este vídeo tem só um keyframe, e buscar pela rede a cada
+ * quadro deixaria o movimento travado.
  *
- * Em telas pequenas e com "reduzir movimento" ligado, o vídeo toca em laço
- * normalmente: prender a rolagem no celular atrapalha mais do que impressiona.
+ * Em telas pequenas e com "reduzir movimento" ligado, o vídeo toca em laço:
+ * prender a rolagem no celular atrapalha mais do que impressiona.
  */
-export function HeroVideo({
-  titulo,
-  destaque,
-  descricao,
-  acoes,
-}: {
-  titulo: string;
-  destaque: string;
-  descricao: string;
-  acoes: React.ReactNode;
-}) {
+export function HeroVideo() {
   const secaoRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [pronto, setPronto] = useState(false);
-  /** 0 no topo, 1 no fim da seção — comanda o vídeo e a entrada do texto. */
   const [progresso, setProgresso] = useState(0);
 
-  /**
-   * Telas pequenas e "reduzir movimento" tocam o vídeo em laço: prender a
-   * rolagem no celular atrapalha mais do que impressiona. Lido na montagem
-   * com useSyncExternalStore para o servidor renderizar o modo simples.
-   */
   const scrubbing = useSyncExternalStore(
     assinarMidia,
     () =>
@@ -47,7 +30,6 @@ export function HeroVideo({
 
   // Carrega o vídeo conforme o modo.
   useEffect(() => {
-    const podeScrub = scrubbing;
     const video = videoRef.current;
     if (!video) return;
 
@@ -57,7 +39,7 @@ export function HeroVideo({
     async function carregar() {
       if (!video) return;
 
-      if (!podeScrub) {
+      if (!scrubbing) {
         video.src = "/hero-laptop.mp4";
         video.loop = true;
         video.play().catch(() => {});
@@ -135,14 +117,6 @@ export function HeroVideo({
     };
   }, [scrubbing, pronto]);
 
-  /**
-   * O texto só começa a aparecer depois de um quinto da seção: até lá o
-   * visitante vê apenas o vídeo. Fica inteiro a partir da metade.
-   */
-  const entrada = scrubbing
-    ? Math.min(1, Math.max(0, (progresso - 0.2) / 0.3))
-    : 1;
-
   return (
     <section
       ref={secaoRef}
@@ -151,8 +125,8 @@ export function HeroVideo({
       <div
         className={
           scrubbing
-            ? "sticky top-0 flex h-screen items-center justify-center overflow-hidden"
-            : "relative flex min-h-[620px] items-center justify-center overflow-hidden"
+            ? "sticky top-0 h-screen overflow-hidden"
+            : "relative h-[62vh] min-h-[420px] overflow-hidden"
         }
       >
         <video
@@ -166,43 +140,8 @@ export function HeroVideo({
           }`}
         />
 
-        {/*
-          O vídeo começa limpo. O escurecimento e o texto entram conforme a
-          rolagem avança, para a primeira impressão ser só a imagem.
-        */}
-        <div
-          className="absolute inset-0 bg-[#070b22]"
-          style={{ opacity: scrubbing ? 0.12 + entrada * 0.6 : 0.72 }}
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-[#070b22]/70 via-transparent to-[#070b22]"
-          style={{ opacity: scrubbing ? 0.25 + entrada * 0.75 : 1 }}
-        />
-
-        <div
-          className="relative z-10 mx-auto max-w-5xl px-4 text-center"
-          style={
-            scrubbing
-              ? {
-                  opacity: entrada,
-                  transform: `translateY(${(1 - entrada) * 28}px)`,
-                  pointerEvents: entrada < 0.4 ? "none" : "auto",
-                }
-              : undefined
-          }
-        >
-          <h1 className="titulo text-[32px] text-white sm:text-[54px]">
-            {titulo}
-            <br />
-            <span className="grifo">{destaque}</span>
-          </h1>
-
-          <p className="mx-auto mt-8 max-w-lg text-[14px] font-light leading-relaxed text-white/80 sm:text-[16px]">
-            {descricao}
-          </p>
-
-          <div className="mt-12 flex flex-wrap justify-center gap-4">{acoes}</div>
-        </div>
+        {/* Só o bastante para o vídeo encostar no fundo da página sem emenda. */}
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#0a0f1f]" />
 
         {scrubbing && (
           <div
@@ -226,32 +165,4 @@ function assinarMidia(aoMudar: () => void) {
   ];
   consultas.forEach((c) => c.addEventListener("change", aoMudar));
   return () => consultas.forEach((c) => c.removeEventListener("change", aoMudar));
-}
-
-/** Reexportado para a home montar os botões sem duplicar estilo. */
-export function BotaoHero({
-  href,
-  externo = false,
-  primario = false,
-  children,
-}: {
-  href: string;
-  externo?: boolean;
-  primario?: boolean;
-  children: React.ReactNode;
-}) {
-  const classe = primario ? "btn btn-cheio" : "btn btn-vazio";
-
-  if (externo) {
-    return (
-      <a href={href} target="_blank" rel="noopener noreferrer" className={classe}>
-        {children}
-      </a>
-    );
-  }
-  return (
-    <Link href={href} className={classe}>
-      {children}
-    </Link>
-  );
 }

@@ -14,7 +14,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { Carrossel } from "@/componentes/Carrossel";
-import { BotaoHero, HeroVideo } from "@/componentes/HeroVideo";
+import { HeroVideo } from "@/componentes/HeroVideo";
 import { CardProduto } from "@/componentes/CardProduto";
 import {
   buscarBanners,
@@ -54,27 +54,7 @@ export default async function Home() {
 
   return (
     <>
-      <HeroVideo
-        titulo="Tecnologia que você vê de perto."
-        destaque="atendimento que você conhece."
-        descricao="iPhones, notebooks, PS5, Starlink e periféricos em Faxinal dos Guedes. Loja física, assistência própria e conversa direta no WhatsApp — sem carrinho, sem espera."
-        acoes={
-          <>
-            <BotaoHero href="/produtos" primario>
-              Ver produtos
-            </BotaoHero>
-            <BotaoHero
-              href={linkWhatsApp(
-                config.whatsapp,
-                "Olá! Vim pelo site da ZH Informática."
-              )}
-              externo
-            >
-              Falar no WhatsApp
-            </BotaoHero>
-          </>
-        }
-      />
+      <HeroVideo />
 
       {banners.length > 0 && (
         <div className="pt-10">
