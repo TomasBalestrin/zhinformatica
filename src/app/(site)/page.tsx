@@ -14,7 +14,9 @@ import {
   Wrench,
 } from "lucide-react";
 import { Carrossel } from "@/componentes/Carrossel";
+import { Vitrine } from "@/componentes/Vitrine";
 import { CardProduto } from "@/componentes/CardProduto";
+import { temasDosProdutos } from "@/lib/paleta";
 import {
   buscarBanners,
   buscarCategorias,
@@ -49,6 +51,12 @@ export default async function Home() {
   ]);
 
   const proporcoesBanner = await proporcoesDosBanners(banners);
+
+  // A vitrine usa os destaques; sem eles, os mais recentes.
+  const naVitrine = (destaques.length > 0 ? destaques : recentes).filter(
+    (p) => p.imagem_url
+  );
+  const temasVitrine = await temasDosProdutos(naVitrine);
   const vitrine = destaques.length > 0 ? destaques : recentes;
 
   return (
@@ -94,6 +102,14 @@ export default async function Home() {
         <div className="pb-4">
           <Carrossel banners={banners} proporcoes={proporcoesBanner} />
         </div>
+      )}
+
+      {naVitrine.length > 0 && (
+        <Vitrine
+          produtos={naVitrine}
+          temas={temasVitrine}
+          whatsapp={config.whatsapp}
+        />
       )}
 
       {/* garantias */}
