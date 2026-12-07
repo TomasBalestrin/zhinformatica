@@ -74,6 +74,32 @@ export function Vitrine({
     return () => palco.removeEventListener("wheel", aoGirar);
   }, [indice, passo, total]);
 
+  /**
+   * Publica o tema no <html> para o cabeçalho acompanhar a cor da tela.
+   * Ele é irmão da vitrine, então não herda as variáveis daqui.
+   */
+  useEffect(() => {
+    const raiz = document.documentElement;
+    const chaves: [string, string][] = [
+      ["--t-fundoA", tema.fundoA],
+      ["--t-fundoB", tema.fundoB],
+      ["--t-tinta", tema.tinta],
+      ["--t-suave", tema.suave],
+      ["--t-acento", tema.acento],
+    ];
+    chaves.forEach(([k, v]) => raiz.style.setProperty(k, v));
+    raiz.classList.add("tem-vitrine");
+
+    // Acompanha a barra de status do navegador no celular.
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", tema.fundoA);
+
+    return () => {
+      raiz.classList.remove("tem-vitrine");
+      chaves.forEach(([k]) => raiz.style.removeProperty(k));
+    };
+  }, [tema]);
+
   useEffect(() => {
     function aoTeclar(e: KeyboardEvent) {
       if (e.key === "ArrowRight") passo(1);

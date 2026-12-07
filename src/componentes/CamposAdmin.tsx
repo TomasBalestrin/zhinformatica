@@ -20,8 +20,9 @@ export function Campo({
   );
 }
 
+/* O corpo do site é escuro; nos campos a tinta precisa ser escura de volta. */
 const BASE =
-  "rounded-xl border border-zh-azul-100 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-zh-azul-400";
+  "rounded-xl border border-zh-azul-100 bg-white px-4 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-zh-azul-400";
 
 export function Entrada(props: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={`${BASE} ${props.className ?? ""}`} />;
