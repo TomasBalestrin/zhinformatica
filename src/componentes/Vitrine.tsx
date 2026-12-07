@@ -5,31 +5,34 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, MessageCircle } from "lucide-react";
 import { formatarPreco, linkWhatsApp, mensagemProduto } from "@/lib/formato";
-import { TEMA_PADRAO, type Tema } from "@/lib/cores";
+import { temaPorIndice } from "@/lib/cores";
 import type { Produto } from "@/lib/tipos";
 
-const PASSO_MS = 1100; // intervalo mínimo entre trocas
-const SAIDA_MS = 360; // a foto antiga sai antes da nova entrar
-const ENTRADA_MS = 760;
+const PASSO_MS = 900;
+const SAIDA_MS = 380;
+const ENTRADA_MS = 820;
+
+/** A foto chega sem o fundo branco, recortada no servidor. */
+function recorte(url: string) {
+  return `/api/recorte?url=${encodeURIComponent(url)}`;
+}
 
 export function Vitrine({
   produtos,
-  temas,
   whatsapp,
 }: {
   produtos: Produto[];
-  temas: Tema[];
   whatsapp: string;
 }) {
   const [indice, setIndice] = useState(0);
   const [anterior, setAnterior] = useState<number | null>(null);
   const [direcao, setDirecao] = useState(1);
-  const palcoRef = useRef<HTMLDivElement>(null);
+  const palcoRef = useRef<HTMLElement>(null);
   const ultimoPasso = useRef(0);
 
   const total = produtos.length;
   const produto = produtos[indice];
-  const tema = temas[indice] ?? TEMA_PADRAO;
+  const tema = temaPorIndice(indice);
 
   const ir = useCallback(
     (destino: number, dir: number) => {
@@ -43,17 +46,11 @@ export function Vitrine({
     [indice, total]
   );
 
-  const passo = useCallback(
-    (dir: number) => ir(indice + dir, dir),
-    [ir, indice]
-  );
+  const passo = useCallback((dir: number) => ir(indice + dir, dir), [ir, indice]);
 
   /**
-   * Roda do mouse: um produto por gesto.
-   *
-   * Um giro de roda dispara vários eventos em sequência; sem a janela de
-   * tempo a vitrine passaria cinco produtos de uma vez. Só prendemos a
-   * rolagem enquanto houver para onde ir, senão a página trava no hero.
+   * Roda do mouse: um produto por gesto. Na ponta da lista a rolagem volta
+   * a ser da página, senão o visitante fica preso na vitrine.
    */
   useEffect(() => {
     if (total < 2) return;
@@ -66,11 +63,7 @@ export function Vitrine({
       const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       const dir = Math.sign(d);
       if (dir === 0) return;
-
-      // Na ponta da lista a página volta a rolar normalmente.
-      const naPonta =
-        (dir > 0 && indice === total - 1) || (dir < 0 && indice === 0);
-      if (naPonta) return;
+      if ((dir > 0 && indice === total - 1) || (dir < 0 && indice === 0)) return;
 
       e.preventDefault();
       if (Date.now() - ultimoPasso.current < PASSO_MS) return;
@@ -81,7 +74,6 @@ export function Vitrine({
     return () => palco.removeEventListener("wheel", aoGirar);
   }, [indice, passo, total]);
 
-  // Setas do teclado.
   useEffect(() => {
     function aoTeclar(e: KeyboardEvent) {
       if (e.key === "ArrowRight") passo(1);
@@ -91,7 +83,6 @@ export function Vitrine({
     return () => window.removeEventListener("keydown", aoTeclar);
   }, [passo]);
 
-  // Deslizar com o dedo.
   useEffect(() => {
     const palco = palcoRef.current;
     if (!palco) return;
@@ -123,51 +114,55 @@ export function Vitrine({
   return (
     <section
       ref={palcoRef}
-      className="vitrine relative flex min-h-[92vh] flex-col overflow-hidden pt-4"
+      className="vitrine relative flex min-h-[100svh] flex-col overflow-hidden"
       style={
         {
           "--v-fundoA": tema.fundoA,
           "--v-fundoB": tema.fundoB,
+          "--v-fundoFundo": tema.fundoFundo,
           "--v-brilho": tema.brilho,
+          "--v-tinta": tema.tinta,
+          "--v-suave": tema.suave,
           "--v-acento": tema.acento,
+          "--v-sombra": tema.sombra,
         } as React.CSSProperties
       }
     >
-      {/* ficha discreta no canto: o produto é que ocupa a cena */}
-      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-start justify-between gap-6 px-4 pt-8">
-        <p className="olho text-[color:var(--v-acento)]">
+      {/* ficha do produto, discreta no topo */}
+      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-start justify-between gap-6 px-5 pt-20 sm:pt-24">
+        <p className="olho text-[color:var(--v-suave)]">
           {String(indice + 1).padStart(2, "0")}
-          <span className="text-white/25"> / {String(total).padStart(2, "0")}</span>
+          <span className="opacity-40"> / {String(total).padStart(2, "0")}</span>
         </p>
 
-        <div className="max-w-[260px] text-right">
-          <h2 className="olho text-white/80">{produto.nome}</h2>
+        <div className="max-w-[240px] text-right">
+          <p className="olho text-[color:var(--v-tinta)]">{produto.nome}</p>
           {produto.descricao && (
-            <p className="mt-3 line-clamp-2 text-[12px] font-light leading-relaxed text-white/40">
+            <p className="mt-2.5 line-clamp-2 text-[12px] font-light leading-relaxed text-[color:var(--v-suave)]">
               {resumir(produto.descricao)}
             </p>
           )}
         </div>
       </div>
 
-      {/* o palco do produto */}
-      <div className="relative flex flex-1 items-center justify-center">
-        <NomeGigante texto={produto.nome} chave={produto.id} />
+      {/* o produto */}
+      <div className="relative flex flex-1 items-center justify-center px-5">
+        <NomeAoFundo texto={produto.nome} chave={produto.id} />
 
-        {/* sombra no chão, ancorando o produto */}
         <div
           aria-hidden="true"
-          className="vitrine-chao absolute left-1/2 top-[58%] -translate-x-1/2"
+          className="vitrine-chao absolute left-1/2 top-[64%] -translate-x-1/2"
         />
 
-        <div className="vitrine-produto relative aspect-square w-[min(74vw,430px)]">
+        <div className="relative aspect-square w-[min(68vw,400px)]">
           {anterior !== null && produtos[anterior]?.imagem_url && (
             <Image
               key={`sai-${produtos[anterior].id}`}
-              src={produtos[anterior].imagem_url}
+              src={recorte(produtos[anterior].imagem_url)}
               alt=""
               fill
-              sizes="430px"
+              sizes="400px"
+              unoptimized
               aria-hidden="true"
               className="vitrine-sai object-contain"
               style={{ "--dir": String(-direcao) } as React.CSSProperties}
@@ -176,74 +171,48 @@ export function Vitrine({
           {produto.imagem_url ? (
             <Image
               key={`entra-${produto.id}`}
-              src={produto.imagem_url}
+              src={recorte(produto.imagem_url)}
               alt={produto.nome}
               fill
               priority
-              sizes="430px"
+              sizes="400px"
+              unoptimized
               className="vitrine-entra object-contain"
               style={{ "--dir": String(direcao) } as React.CSSProperties}
             />
           ) : (
-            <div className="grid h-full place-items-center text-white/15">
-              <span className="olho">Sem foto</span>
+            <div className="grid h-full place-items-center">
+              <span className="olho text-[color:var(--v-suave)]">Sem foto</span>
             </div>
           )}
         </div>
       </div>
 
-      {/* preço e ações, embaixo */}
-      <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center gap-7 px-4 pb-8">
-        <p
-          className={
-            produto.preco
-              ? "text-[30px] font-normal leading-none text-[color:var(--v-acento)]"
-              : "olho text-white/50"
-          }
-        >
-          {formatarPreco(produto.preco)}
-        </p>
-
-        <div className="flex flex-wrap justify-center gap-3">
-          <a
-            href={zap}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-cheio !inline-flex items-center gap-2.5"
-          >
-            <MessageCircle className="size-4" />
-            Tenho interesse
-          </a>
-          <Link href="/produtos" className="btn btn-vazio">
-            Ver catálogo
-          </Link>
-        </div>
-
-        {/* seletor */}
+      {/* seletor e ações */}
+      <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-5 pb-8">
         {total > 1 && (
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <Seta dir={-1} desabilitada={indice === 0} aoClicar={() => passo(-1)} />
 
-            <div className="sem-barra flex max-w-[380px] gap-3 overflow-x-auto px-1 py-2">
+            <div className="sem-barra flex max-w-[400px] items-end gap-3 overflow-x-auto px-1 py-2">
               {produtos.map((p, i) => (
                 <button
                   key={p.id}
                   onClick={() => ir(i, i > indice ? 1 : -1)}
                   aria-label={p.nome}
                   aria-current={i === indice}
-                  className={`relative size-14 shrink-0 overflow-hidden rounded-full border transition ${
-                    i === indice
-                      ? "-translate-y-1.5 border-[color:var(--v-acento)] bg-white/12"
-                      : "border-white/10 bg-white/[0.03] hover:border-white/30"
+                  className={`vitrine-mini relative size-[62px] shrink-0 rounded-full transition-transform duration-500 ${
+                    i === indice ? "-translate-y-3 scale-90" : "hover:scale-105"
                   }`}
                 >
                   {p.imagem_url && (
                     <Image
-                      src={p.imagem_url}
+                      src={recorte(p.imagem_url)}
                       alt=""
                       fill
-                      sizes="56px"
-                      className="object-contain p-1.5"
+                      sizes="62px"
+                      unoptimized
+                      className="object-contain p-2"
                     />
                   )}
                 </button>
@@ -257,14 +226,39 @@ export function Vitrine({
             />
           </div>
         )}
+
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <p
+            className={
+              produto.preco
+                ? "text-[26px] font-normal leading-none text-[color:var(--v-tinta)]"
+                : "olho text-[color:var(--v-suave)]"
+            }
+          >
+            {formatarPreco(produto.preco)}
+          </p>
+
+          <a
+            href={zap}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-v btn-v-cheio !inline-flex items-center gap-2.5"
+          >
+            <MessageCircle className="size-4" />
+            Tenho interesse
+          </a>
+          <Link href="/produtos" className="btn-v btn-v-vazio">
+            Ver catálogo
+          </Link>
+        </div>
       </div>
     </section>
   );
 }
 
 /**
- * Fichas técnicas coladas no cadastro passam de mil caracteres. Na vitrine
- * o produto é o protagonista, então o texto só dá o contexto.
+ * Fichas técnicas coladas no cadastro passam de mil caracteres. Aqui o
+ * produto é o protagonista, então o texto só dá contexto.
  */
 function resumir(texto: string): string {
   const limpo = texto.replace(/\s+/g, " ").trim();
@@ -289,15 +283,15 @@ function Seta({
       onClick={aoClicar}
       disabled={desabilitada}
       aria-label={dir > 0 ? "Próximo produto" : "Produto anterior"}
-      className="grid size-10 shrink-0 place-items-center border border-white/15 text-white/70 transition hover:border-white/40 hover:text-white disabled:opacity-25"
+      className="grid size-10 shrink-0 place-items-center rounded-full bg-white text-[color:var(--v-tinta)] shadow-md transition hover:scale-110 disabled:opacity-25 disabled:hover:scale-100"
     >
       <Icone className="size-4" />
     </button>
   );
 }
 
-/** Nome do produto em letras grandes atrás da foto, cada letra entrando em sequência. */
-function NomeGigante({ texto, chave }: { texto: string; chave: string }) {
+/** Nome do produto em letras grandes atrás da foto, entrando em sequência. */
+function NomeAoFundo({ texto, chave }: { texto: string; chave: string }) {
   const palavras = texto.split(" ").slice(0, 2);
   let n = 0;
 
@@ -306,14 +300,14 @@ function NomeGigante({ texto, chave }: { texto: string; chave: string }) {
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center overflow-hidden px-4"
     >
-      <p className="titulo flex flex-wrap justify-center gap-x-[0.22em] text-[15vw] leading-[0.88] text-white/[0.07]">
+      <p className="titulo flex flex-wrap justify-center gap-x-[0.2em] text-[13vw] leading-[0.88] text-white/90">
         {palavras.map((palavra, pi) => (
           <span key={`${chave}-${pi}`} className="inline-flex overflow-hidden">
             {palavra.split("").map((letra, li) => (
               <span
                 key={li}
                 className="vitrine-letra inline-block"
-                style={{ animationDelay: `${(n++) * 28}ms` }}
+                style={{ animationDelay: `${n++ * 30}ms` }}
               >
                 {letra}
               </span>

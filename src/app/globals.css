@@ -207,18 +207,85 @@ body {
 }
 
 /* =========================================================
-   Vitrine: o fundo recebe o tema do produto em exibição e
-   desliza para o próximo quando a foto troca.
+   Vitrine: o palco inteiro recebe o clima do produto — médio no
+   topo, faixa clara ao meio, médio embaixo — e desliza para o
+   próximo quando a foto troca.
    ========================================================= */
 .vitrine {
+  color: var(--v-tinta);
   background:
     radial-gradient(
-      70% 50% at 50% 38%,
-      color-mix(in srgb, var(--v-brilho) 42%, transparent),
-      transparent 72%
+      60% 38% at 50% 0%,
+      color-mix(in srgb, var(--v-fundoFundo) 28%, transparent),
+      transparent 70%
     ),
-    linear-gradient(180deg, var(--v-fundoA) 0%, var(--v-fundoB) 55%, var(--v-fundoA) 100%);
-  transition: background 1.1s cubic-bezier(0.45, 0, 0.25, 1);
+    radial-gradient(
+      75% 24% at 50% 58%,
+      color-mix(in srgb, var(--v-brilho) 60%, transparent),
+      transparent 76%
+    ),
+    linear-gradient(
+      180deg,
+      var(--v-fundoA) 0%,
+      color-mix(in oklab, var(--v-fundoA) 60%, var(--v-fundoB)) 38%,
+      var(--v-fundoB) 56%,
+      color-mix(in oklab, var(--v-fundoA) 70%, var(--v-fundoB)) 76%,
+      color-mix(in oklab, var(--v-fundoA) 90%, var(--v-fundoFundo)) 100%
+    );
+  transition:
+    background 1.1s cubic-bezier(0.45, 0, 0.25, 1),
+    color 1.1s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+/* Botões da vitrine: herdam o tema do produto em exibição. */
+.btn-v {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  border-radius: 999px;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.btn-v:hover {
+  transform: scale(1.04);
+}
+
+.btn-v-cheio {
+  background: var(--v-acento);
+  color: #fff;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--v-sombra) 25%, transparent);
+}
+
+.btn-v-vazio {
+  background: #fff;
+  color: var(--v-tinta);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--v-sombra) 14%, transparent);
+}
+
+/* Miniaturas: disco claro com o produto recortado por cima. */
+.vitrine-mini {
+  background: color-mix(in srgb, var(--v-brilho) 85%, #fff);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--v-sombra) 16%, transparent);
+}
+
+/* Sombra elíptica sob o produto, no tom do tema. */
+.vitrine-chao {
+  width: min(62vw, 400px);
+  height: 36px;
+  border-radius: 50%;
+  filter: blur(16px);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--v-sombra) 34%, transparent),
+    color-mix(in srgb, var(--v-sombra) 12%, transparent) 60%,
+    transparent
+  );
+  pointer-events: none;
 }
 
 /* A foto antiga sai pelo lado oposto ao da entrada; a nova só começa
@@ -238,11 +305,11 @@ body {
 }
 
 .vitrine-sai {
-  animation: vitrine-sai 0.36s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+  animation: vitrine-sai 0.38s cubic-bezier(0.45, 0, 0.55, 1) forwards;
 }
 
 .vitrine-entra {
-  animation: vitrine-entra 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.36s backwards;
+  animation: vitrine-entra 0.82s cubic-bezier(0.22, 1, 0.36, 1) 0.38s backwards;
 }
 
 @keyframes vitrine-letra {
@@ -263,37 +330,4 @@ body {
     animation: none;
     transition: none;
   }
-}
-
-/*
- * As fotos de catálogo vêm com fundo branco, que no palco escuro vira um
- * retângulo cobrindo o nome ao fundo. Em vez de mesclagem — que apagaria as
- * partes pretas do produto — a foto fica dentro de um disco claro, como uma
- * vitrine iluminada. O produto aparece inteiro e a borda some no palco.
- */
-.vitrine-produto {
-  border-radius: 50%;
-  overflow: hidden;
-  background: radial-gradient(
-    circle at 50% 42%,
-    #ffffff 0%,
-    #ffffff 58%,
-    rgb(255 255 255 / 0.9) 76%,
-    rgb(255 255 255 / 0) 100%
-  );
-}
-
-/* Sombra elíptica sob o produto: sem ela a foto flutua solta no palco. */
-.vitrine-chao {
-  width: min(60vw, 360px);
-  height: 34px;
-  border-radius: 50%;
-  filter: blur(14px);
-  background: radial-gradient(
-    closest-side,
-    rgb(0 0 0 / 0.45),
-    rgb(0 0 0 / 0.16) 60%,
-    transparent
-  );
-  pointer-events: none;
 }
