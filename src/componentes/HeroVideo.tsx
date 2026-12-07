@@ -89,10 +89,24 @@ export function HeroVideo() {
       setProgresso(p);
     }
 
-    // Persegue o alvo em vez de saltar: o movimento fica contínuo.
+    /**
+     * Persegue o alvo em vez de saltar, para o movimento ficar contínuo —
+     * mas sem deixar o vídeo para trás: o passo mínimo garante que ele
+     * alcance a rolagem em poucos quadros mesmo depois de um giro brusco,
+     * e o salto direto cobre distâncias grandes.
+     */
     function animar() {
-      atual += (alvo - atual) * 0.12;
-      if (video && Math.abs(alvo - atual) > 0.002) {
+      const distancia = alvo - atual;
+      const absoluta = Math.abs(distancia);
+
+      if (absoluta > 0.35) {
+        atual = alvo;
+      } else if (absoluta > 0.002) {
+        const passo = Math.max(absoluta * 0.3, 0.035);
+        atual += Math.sign(distancia) * Math.min(passo, absoluta);
+      }
+
+      if (video && Math.abs(video.currentTime - atual) > 0.002) {
         video.currentTime = atual;
       }
       frame = requestAnimationFrame(animar);
@@ -120,7 +134,7 @@ export function HeroVideo() {
   return (
     <section
       ref={secaoRef}
-      className={scrubbing ? "relative h-[320vh]" : "relative"}
+      className={scrubbing ? "relative h-[180vh]" : "relative"}
     >
       <div
         className={
