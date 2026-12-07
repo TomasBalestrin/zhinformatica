@@ -123,7 +123,7 @@ export function Vitrine({
   return (
     <section
       ref={palcoRef}
-      className="vitrine relative overflow-hidden"
+      className="vitrine relative flex min-h-[92vh] flex-col overflow-hidden pt-4"
       style={
         {
           "--v-fundoA": tema.fundoA,
@@ -133,107 +133,107 @@ export function Vitrine({
         } as React.CSSProperties
       }
     >
-      <div className="relative mx-auto flex min-h-[86vh] max-w-6xl flex-col justify-center px-4 py-20">
-        {/* nome gigante ao fundo */}
+      {/* ficha discreta no canto: o produto é que ocupa a cena */}
+      <div className="relative z-20 mx-auto flex w-full max-w-6xl items-start justify-between gap-6 px-4 pt-8">
+        <p className="olho text-[color:var(--v-acento)]">
+          {String(indice + 1).padStart(2, "0")}
+          <span className="text-white/25"> / {String(total).padStart(2, "0")}</span>
+        </p>
+
+        <div className="max-w-[260px] text-right">
+          <h2 className="olho text-white/80">{produto.nome}</h2>
+          {produto.descricao && (
+            <p className="mt-3 line-clamp-2 text-[12px] font-light leading-relaxed text-white/40">
+              {resumir(produto.descricao)}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* o palco do produto */}
+      <div className="relative flex flex-1 items-center justify-center">
         <NomeGigante texto={produto.nome} chave={produto.id} />
 
-        <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,380px)]">
-          {/* foto */}
-          <div className="vitrine-foto relative mx-auto aspect-square w-full max-w-[420px] overflow-hidden rounded-full">
-            {anterior !== null && produtos[anterior]?.imagem_url && (
-              <Image
-                key={`sai-${produtos[anterior].id}`}
-                src={produtos[anterior].imagem_url}
-                alt=""
-                fill
-                sizes="420px"
-                aria-hidden="true"
-                className="vitrine-sai object-contain"
-                style={
-                  { "--dir": String(-direcao) } as React.CSSProperties
-                }
-              />
-            )}
-            {produto.imagem_url ? (
-              <Image
-                key={`entra-${produto.id}`}
-                src={produto.imagem_url}
-                alt={produto.nome}
-                fill
-                priority
-                sizes="420px"
-                className="vitrine-entra object-contain"
-                style={{ "--dir": String(direcao) } as React.CSSProperties}
-              />
-            ) : (
-              <div className="grid h-full place-items-center text-white/15">
-                <span className="olho">Sem foto</span>
-              </div>
-            )}
-          </div>
+        {/* sombra no chão, ancorando o produto */}
+        <div
+          aria-hidden="true"
+          className="vitrine-chao absolute left-1/2 top-[58%] -translate-x-1/2"
+        />
 
-          {/* ficha do produto */}
-          <div className="text-center lg:text-left">
-            <p className="olho text-[color:var(--v-acento)]">
-              {String(indice + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-            </p>
-
-            <h2 className="titulo mt-5 text-[24px] text-white sm:text-[30px]">
-              {produto.nome}
-            </h2>
-
-            {produto.descricao && (
-              <p className="mx-auto mt-4 line-clamp-3 max-w-sm text-[13.5px] font-light leading-relaxed text-white/55 lg:mx-0">
-                {resumir(produto.descricao)}
-              </p>
-            )}
-
-            <p
-              className={`mt-6 ${
-                produto.preco
-                  ? "text-[26px] font-normal text-[color:var(--v-acento)]"
-                  : "olho text-white/50"
-              }`}
-            >
-              {formatarPreco(produto.preco)}
-            </p>
-
-            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a
-                href={zap}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-cheio !inline-flex items-center gap-2.5"
-              >
-                <MessageCircle className="size-4" />
-                Tenho interesse
-              </a>
-              <Link href="/produtos" className="btn btn-vazio">
-                Ver catálogo
-              </Link>
+        <div className="vitrine-produto relative aspect-square w-[min(74vw,430px)]">
+          {anterior !== null && produtos[anterior]?.imagem_url && (
+            <Image
+              key={`sai-${produtos[anterior].id}`}
+              src={produtos[anterior].imagem_url}
+              alt=""
+              fill
+              sizes="430px"
+              aria-hidden="true"
+              className="vitrine-sai object-contain"
+              style={{ "--dir": String(-direcao) } as React.CSSProperties}
+            />
+          )}
+          {produto.imagem_url ? (
+            <Image
+              key={`entra-${produto.id}`}
+              src={produto.imagem_url}
+              alt={produto.nome}
+              fill
+              priority
+              sizes="430px"
+              className="vitrine-entra object-contain"
+              style={{ "--dir": String(direcao) } as React.CSSProperties}
+            />
+          ) : (
+            <div className="grid h-full place-items-center text-white/15">
+              <span className="olho">Sem foto</span>
             </div>
-          </div>
+          )}
+        </div>
+      </div>
+
+      {/* preço e ações, embaixo */}
+      <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-col items-center gap-7 px-4 pb-8">
+        <p
+          className={
+            produto.preco
+              ? "text-[30px] font-normal leading-none text-[color:var(--v-acento)]"
+              : "olho text-white/50"
+          }
+        >
+          {formatarPreco(produto.preco)}
+        </p>
+
+        <div className="flex flex-wrap justify-center gap-3">
+          <a
+            href={zap}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-cheio !inline-flex items-center gap-2.5"
+          >
+            <MessageCircle className="size-4" />
+            Tenho interesse
+          </a>
+          <Link href="/produtos" className="btn btn-vazio">
+            Ver catálogo
+          </Link>
         </div>
 
         {/* seletor */}
         {total > 1 && (
-          <div className="relative z-10 mt-14 flex items-center justify-center gap-5">
-            <Seta
-              dir={-1}
-              desabilitada={indice === 0}
-              aoClicar={() => passo(-1)}
-            />
+          <div className="flex items-center gap-5">
+            <Seta dir={-1} desabilitada={indice === 0} aoClicar={() => passo(-1)} />
 
-            <div className="sem-barra flex max-w-[460px] gap-3 overflow-x-auto px-1 py-1">
+            <div className="sem-barra flex max-w-[380px] gap-3 overflow-x-auto px-1 py-2">
               {produtos.map((p, i) => (
                 <button
                   key={p.id}
                   onClick={() => ir(i, i > indice ? 1 : -1)}
                   aria-label={p.nome}
                   aria-current={i === indice}
-                  className={`relative size-16 shrink-0 overflow-hidden border transition ${
+                  className={`relative size-14 shrink-0 overflow-hidden rounded-full border transition ${
                     i === indice
-                      ? "border-[color:var(--v-acento)] bg-white/10"
+                      ? "-translate-y-1.5 border-[color:var(--v-acento)] bg-white/12"
                       : "border-white/10 bg-white/[0.03] hover:border-white/30"
                   }`}
                 >
@@ -242,8 +242,8 @@ export function Vitrine({
                       src={p.imagem_url}
                       alt=""
                       fill
-                      sizes="64px"
-                      className="object-contain p-2"
+                      sizes="56px"
+                      className="object-contain p-1.5"
                     />
                   )}
                 </button>
@@ -263,15 +263,15 @@ export function Vitrine({
 }
 
 /**
- * Fichas técnicas coladas no cadastro passam de mil caracteres e tomariam
- * a tela inteira. Na vitrine mostramos só a abertura.
+ * Fichas técnicas coladas no cadastro passam de mil caracteres. Na vitrine
+ * o produto é o protagonista, então o texto só dá o contexto.
  */
 function resumir(texto: string): string {
   const limpo = texto.replace(/\s+/g, " ").trim();
-  if (limpo.length <= 150) return limpo;
-  const corte = limpo.slice(0, 150);
+  if (limpo.length <= 110) return limpo;
+  const corte = limpo.slice(0, 110);
   const ultimo = corte.lastIndexOf(" ");
-  return `${corte.slice(0, ultimo > 100 ? ultimo : 150)}…`;
+  return `${corte.slice(0, ultimo > 70 ? ultimo : 110)}…`;
 }
 
 function Seta({
@@ -298,7 +298,7 @@ function Seta({
 
 /** Nome do produto em letras grandes atrás da foto, cada letra entrando em sequência. */
 function NomeGigante({ texto, chave }: { texto: string; chave: string }) {
-  const palavras = texto.split(" ").slice(0, 3);
+  const palavras = texto.split(" ").slice(0, 2);
   let n = 0;
 
   return (
@@ -306,7 +306,7 @@ function NomeGigante({ texto, chave }: { texto: string; chave: string }) {
       aria-hidden="true"
       className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center overflow-hidden px-4"
     >
-      <p className="titulo flex flex-wrap justify-center gap-x-[0.25em] text-[12vw] leading-[0.95] text-white/[0.055]">
+      <p className="titulo flex flex-wrap justify-center gap-x-[0.22em] text-[15vw] leading-[0.88] text-white/[0.07]">
         {palavras.map((palavra, pi) => (
           <span key={`${chave}-${pi}`} className="inline-flex overflow-hidden">
             {palavra.split("").map((letra, li) => (
