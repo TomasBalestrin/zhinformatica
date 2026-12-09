@@ -406,3 +406,33 @@ body {
   color: #18181b;
   background: #fff;
 }
+
+/* =========================================================
+   Marca no cabeçalho: maior no desktop, onde há espaço. No
+   celular mantém o tamanho — a barra é estreita.
+   ========================================================= */
+@media (min-width: 1024px) {
+  .marca svg,
+  .marca img {
+    width: 52px;
+    height: 52px;
+  }
+
+  .marca .marca-nome {
+    font-size: 21px;
+  }
+
+  .marca .marca-local {
+    font-size: 13px;
+  }
+
+  /* Os itens do menu acompanham, para a barra não ficar desequilibrada. */
+  .cabecalho .olho-nav {
+    font-size: 12.5px;
+  }
+
+  .cabecalho .btn-pequeno {
+    padding: 0.95rem 1.7rem;
+    font-size: 11.5px;
+  }
+}

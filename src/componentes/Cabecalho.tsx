@@ -26,8 +26,12 @@ export function Cabecalho({
   return (
     <header className="cabecalho sticky top-0 z-50 backdrop-blur-xl">
       {/* cápsula flutuante de vidro */}
-      <div className="mx-auto flex h-[74px] max-w-6xl items-center gap-5 px-4">
-        <Link href="/" aria-label="ZH Informática — início" className="shrink-0">
+      <div className="mx-auto flex h-[74px] max-w-6xl items-center gap-5 px-4 lg:h-[96px] lg:gap-7 lg:px-6">
+        <Link
+          href="/"
+          aria-label="ZH Informática — início"
+          className="marca shrink-0"
+        >
           <Logo src={logo} claro tamanho={38} />
         </Link>
 

@@ -77,14 +77,14 @@ export function Logo({
       {mostrarTexto && (
         <span className="leading-tight">
           <span
-            className={`block text-[17px] font-extrabold tracking-tight ${
+            className={`marca-nome block text-[17px] font-extrabold tracking-tight ${
               claro ? "text-white" : "text-zh-azul-950"
             }`}
           >
             ZH Informática
           </span>
           <span
-            className={`block text-[11px] font-medium ${
+            className={`marca-local block text-[11px] font-medium ${
               claro ? "text-white/70" : "text-zh-azul-600"
             }`}
           >
